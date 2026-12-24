@@ -1,0 +1,470 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage{needspace}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\emergencystretch=1.5em
+\AddToHook{env/theorem/before}{\Needspace*{6\baselineskip}}
+\AddToHook{env/lemma/before}{\Needspace*{7\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace*{7\baselineskip}}
+\AddToHook{env/question/before}{\Needspace*{6\baselineskip}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\crefname{question}{Question}{Questions}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\infs}[1]{[#1]^{\N}}
+\newcommand{\chiB}{\chi'_{B}}
+
+\title{The complexity of the Borel chromatic index of regular forests}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\Delta\ge 3$ and $\Delta\le k\le 2\Delta-2$. We show that deciding whether a $\Delta$-regular acyclic Borel graph has Borel chromatic index $k$ or $k+1$ is $\mathbf{\Sigma}^1_2$-complete, already for graphs which are Borel bipartite. This answers a question of Greb\'ik and Vidny\'anszky. The proof combines Marks' determinacy method, with vertices labelled by points of the shift space, an explicit colouring on non-dominating pieces of that space, and the criterion of Frisch, Shinko and Vidny\'anszky for $\mathbf{\Sigma}^1_2$-hardness.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 03E15; Secondary 05C15, 05C63.
+
+\noindent\textit{Keywords.} Borel graph, Borel chromatic index, edge colouring, acyclic graph, determinacy, $\mathbf{\Sigma}^1_2$-completeness.
+
+\medskip
+\noindent A table of notation is at the end of the paper.
+
+\section{Introduction}\label{sec:intro}
+
+A Borel graph is a graph whose vertex set is a standard Borel space and whose edge relation is Borel. Its \emph{Borel chromatic index} $\chiB(G)$ is the least number of colours in a Borel proper colouring of the edges. For a Borel graph with all degrees at most $\Delta$, the results of Kechris, Solecki and Todorcevic~\cite{KST} give $\chiB(G)\le 2\Delta-1$. Marks~\cite{Marks} showed that this is sharp for forests, and more precisely that for every $k$ with $\Delta\le k\le 2\Delta-1$ there is a $\Delta$-regular acyclic Borel bipartite graph with $\chiB=k$. Conley, Jackson, Marks, Seward and Tucker-Drob~\cite{CJMST} showed that such graphs can be taken hyperfinite. For bipartite graphs there are also positive results, for example Bowen and Weilacher~\cite{BW} bound the Borel chromatic index by $\Delta$ plus the asymptotic separation index. Vizing's bound of $\Delta+1$ colours holds measurably for every Borel probability measure by a theorem of Greb\'ik~\cite{Gr}, after results of Cs\'oka, Lippner and Pikhurko~\cite{CLP} and of Greb\'ik and Pikhurko~\cite{GP}. It holds in the Borel sense for graphs of subexponential growth, by Bernshteyn and Dhawan~\cite{BD}, and for several classes of Schreier graphs, where sometimes even $\Delta$ colours suffice, by Weilacher~\cite{We1,We2} and Murray~\cite{Mu}.
+
+One can also ask how hard it is to decide which of these values occurs. For vertex colourings, Todorcevic and Vidny\'anszky~\cite{TV} showed that the closed sets $A\subseteq\infs{\N}$ on which the graph of the shift has finite Borel chromatic number form a $\mathbf{\Sigma}^1_2$-complete set, and Brandt, Chang, Greb\'ik, Grunau, Rozho\v{n} and Vidny\'anszky~\cite{BCG} showed that for $k\ge 3$ the set of codes of $k$-regular acyclic Borel graphs with Borel chromatic number at most $k$ is $\mathbf{\Sigma}^1_2$-complete. By contrast, the codes of Borel graphs with a Borel $2$-colouring form a $\mathbf{\Pi}^1_1$ set, see Carroy, Miller, Schrittesser and Vidny\'anszky~\cite{CMSV} and \cite[Section 9]{GV}. For edge colourings, Thornton~\cite[Appendix~A]{Thornton} showed that it is $\mathbf{\Sigma}^1_2$-complete to decide whether a Borel graph has Borel chromatic index at most $3$. His graphs contain cycles. Greb\'ik and Vidny\'anszky \cite[Problem 9.10]{GV} asked whether it is $\mathbf{\Sigma}^1_2$-complete to distinguish between Borel chromatic index $k$ and $k+1$ on $\Delta$-regular acyclic graphs, where $\Delta\le k\le 2\Delta-2$. We prove that it is, for every $\Delta\ge 3$.
+
+\begin{theorem}\label{thm:main}
+Let $\Delta\ge 3$ and $\Delta\le k\le 2\Delta-2$, and let $C\subseteq\N^{\N}$ be a $\mathbf{\Sigma}^1_2$ set. There are a standard Borel space $W$ and Borel sets $V\subseteq\N^{\N}\times W$ and $E\subseteq\N^{\N}\times W\times W$ such that for every $z\in\N^{\N}$ the sections $J_z=(V_z,E_z)$ form a $\Delta$-regular acyclic Borel bipartite graph with
+\[
+ \chiB(J_z)=\begin{cases} k & \text{if } z\in C,\\ k+1 & \text{if } z\notin C.\end{cases}
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:complete}
+Let $\Delta\ge 3$ and $\Delta\le k\le 2\Delta-2$. The set of codes of $\Delta$-regular acyclic Borel graphs with $\chiB\le k$ is $\mathbf{\Sigma}^1_2$-complete. No $\mathbf{\Pi}^1_2$ set of codes contains all codes of $\Delta$-regular acyclic Borel bipartite graphs with $\chiB=k$ and none of those with $\chiB=k+1$.
+\end{corollary}
+
+\begin{proof}[Proof, given \cref{thm:main}]
+The set of codes of $\Delta$-regular acyclic Borel graphs is $\mathbf{\Pi}^1_1$, and among these, $\chiB\le k$ says that there is a Borel code of a proper edge colouring with $k$ colours, which is a $\mathbf{\Sigma}^1_2$ statement. Take $C$ in \cref{thm:main} to be $\mathbf{\Sigma}^1_2$-complete, and let \leavevmode\phantomsection\label{nt:cz}$z\mapsto c(z)$ be a Borel map giving codes of the graphs $J_z$. Then $z\in C$ if and only if $\chiB(J_z)\le k$, which gives hardness. If \leavevmode\phantomsection\label{nt:Qset}a $\mathbf{\Pi}^1_2$ set $Q$ separated the codes as in the statement, then $z\in C$ would be equivalent to $c(z)\in Q$, and $C$ would be $\mathbf{\Pi}^1_2$.
+\end{proof}
+
+A consequence is that there is no dichotomy theorem of the usual kind for these colourings. For instance, there is no countable family of Borel graphs \leavevmode\phantomsection\label{nt:Hi}$H_0,H_1,\dots$ such that a $\Delta$-regular acyclic Borel graph $G$ has $\chiB(G)>k$ exactly when some $H_i$ admits a Borel homomorphism into the line graph of $G$, since that would make the set in \cref{cor:complete} a $\mathbf{\Pi}^1_2$ set.
+
+The range of $k$ is complete for $\Delta\ge 3$: every such graph has $\chiB\ge\Delta$ and $\chiB\le 2\Delta-1$. For $\Delta=2$ the only value is $k=2$, and deciding whether a $2$-regular acyclic Borel graph has $\chiB\le 2$ is a $2$-colouring problem for its line graph, so the set of codes is $\mathbf{\Pi}^1_1$~\cite{CMSV,GV} and the analogue of \cref{thm:main} fails.
+
+The proof has three ingredients. The first is a labelled version of the graphs that Marks built on the free part of $\N^{\Z/\Delta*\Z/\Delta}$: the free product $\Z/\Delta*\Z/r$, with $r=k-\Delta+2$, acts on a space of labellings whose labels on one kind of orbit run along the orbit $x,Sx,\dots,S^{r-1}x$ of the shift $S$ on $\infs{\N}$. Determinacy and the Ramsey property then show that the resulting biregular forest has Borel chromatic index $\Delta+r-1=k+1$. Using the shift graph as a source of labels in Marks' games goes back to~\cite{BCG}. The second ingredient is an explicit $(r+1)$-colouring of the graph $\{x,S^mx\}$, $1\le m<r$, on each set of functions that does not dominate a given one. The third is the criterion of Frisch, Shinko and Vidny\'anszky~\cite{FSV}, a general form of the method of~\cite{TV}, which turns these two facts into hardness; Bernshteyn and K\'atay~\cite{BK} have recently given another formulation of that method. Pendant trees then make the graphs regular. As a by-product, \cref{cor:index} and \cref{lem:padding} give another proof, for $\Delta\ge 3$, of Marks' theorem~\cite[Theorem 3.10]{Marks} quoted above.
+
+\cref{sec:conv} fixes the notation. \cref{sec:forest} defines the biregular forest, and \cref{sec:games} shows by determinacy that it has no Borel edge colouring with $k$ colours. \cref{sec:slices} colours its pieces over non-dominating sets, \cref{sec:proof} proves \cref{thm:main}, and \cref{sec:open} lists open problems.
+
+\section{Conventions}\label{sec:conv}
+
+\leavevmode\phantomsection\label{nt:N}$\N=\{0,1,2,\dots\}$, $\Z$ is the group of integers and $\N^{\N}$ is the Baire space. \leavevmode\phantomsection\label{nt:inf}We write $\infs{\N}$ for the space of infinite subsets of $\N$, and $\infs{H}$ for the infinite subsets of an infinite set $H\subseteq\N$; the letters $x$ and $y$ stand for points of $\infs{\N}$. A set $x\in\infs{\N}$ is identified with its increasing enumeration $x(0)<x(1)<\dots$, whose $n$th element is $x(n)$, so that $\infs{\N}$ is a closed subset of $\N^{\N}$. \leavevmode\phantomsection\label{nt:S}The \emph{shift} is $S x=x\setminus\{\min x\}$, so that $(S^mx)(n)=x(n+m)$. \leavevmode\phantomsection\label{nt:res}For $r\ge 2$ and an integer $m$ we write $\langle m\rangle$ for the element of $\{0,\dots,r-1\}$ congruent to $m$ modulo $r$.
+
+\leavevmode\phantomsection\label{nt:chi}For a Borel graph $G$ we write $\chi_B(G)$ for its Borel chromatic number and $\chiB(G)$ for its Borel chromatic index; the latter is the Borel chromatic number of the line graph. A Borel graph of maximum degree $d$ has $\chi_B\le d+1$~\cite{KST}. \leavevmode\phantomsection\label{nt:bip}A Borel graph is \emph{Borel bipartite} if it has a Borel $2$-colouring of its vertices. A \emph{forest} is an acyclic graph.
+
+\leavevmode\phantomsection\label{nt:pars}Throughout, $\Delta\ge 3$ and $\Delta\le k\le 2\Delta-2$, and we put $r=k-\Delta+2$. Thus $2\le r\le\Delta$ and $k=\Delta+r-2$. \leavevmode\phantomsection\label{nt:idx}The letters $i$, $a$, $j$, $m$ and $n$ are used for integers and residues serving as indices.
+
+\leavevmode\phantomsection\label{nt:proj}The symbols $\mathbf{\Sigma}^1_2$, $\mathbf{\Pi}^1_2$ and $\mathbf{\Pi}^1_1$ denote the usual projective classes.
+
+\section{The labelled forest}\label{sec:forest}
+
+\leavevmode\phantomsection\label{nt:Gamma}Let $\Gamma=\Z/\Delta*\Z/r=\langle\sigma,\tau\mid\sigma^{\Delta}=\tau^{r}=1\rangle$. Every $g\ne 1$ in $\Gamma$ is uniquely an alternating product of non-trivial powers of $\sigma$ and of $\tau$; \leavevmode\phantomsection\label{nt:len}let $|g|$ be the number of factors, with $|1|=0$. \leavevmode\phantomsection\label{nt:Y}Let $Y=\infs{\N}\times\Z/\Delta$. \leavevmode\phantomsection\label{nt:X}Let $X$ be the set of $w\in Y^{\Gamma}$ such that the following hold for every $g\in\Gamma$.
+\begin{itemize}
+\item[(a)] If $w(g)=(x,i)$, then $w(g\sigma)=(x,i+1)$.
+\item[(b)] There are $y\in\infs{\N}$, $j\in\{0,\dots,r-1\}$ and $i\in\Z/\Delta$ such that $w(g\tau^m)=(S^{\langle j+m\rangle}y,i)$ for all $m\in\Z/r$.
+\end{itemize}
+Both conditions are closed (in (b), $y$ is one of the finitely many values $w(g\tau^m)$), so $X$ is a closed subset of $Y^{\Gamma}$. \leavevmode\phantomsection\label{nt:act}The group acts on $X$ by $(h\cdot w)(g)=w(h^{-1}g)$. \leavevmode\phantomsection\label{nt:F}Let $F$ be the free part of this action, the set of $w\in X$ with $h\cdot w\ne w$ for every $h\in\Gamma\setminus\{1\}$; it is an invariant Borel set. \leavevmode\phantomsection\label{nt:xi}For $w\in X$ we write $w(1)=(\xi(w),\iota(w))$.
+
+\begin{lemma}\label{lem:orbits}
+Let $w\in X$. The points $\sigma^m\cdot w$, $m\in\Z/\Delta$, have the same $\xi$ and distinct $\iota$. The points $\tau^m\cdot w$, $m\in\Z/r$, have the same $\iota$, and their values of $\xi$ are $y,Sy,\dots,S^{r-1}y$ for some $y$, each once. In particular no non-trivial power of $\sigma$ or of $\tau$ fixes a point of $X$.
+\end{lemma}
+
+\begin{proof}
+We have $(\sigma^m\cdot w)(1)=w(\sigma^{-m})$ and $(\tau^m\cdot w)(1)=w(\tau^{-m})$. Now use (a) and (b) with $g=1$, and note that $y,Sy,\dots,S^{r-1}y$ are distinct.
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:O}Let $O$ be the graph whose vertices are the orbits of $\langle\sigma\rangle$ and the orbits of $\langle\tau\rangle$ on $F$ (two disjoint families) and whose edges are the points of $F$, the edge $w$ joining $\langle\sigma\rangle\cdot w$ to $\langle\tau\rangle\cdot w$. \leavevmode\phantomsection\label{nt:L}Let $L$ be its line graph: the graph on $F$ in which $w\ne w'$ are adjacent if $w'\in\langle\sigma\rangle\cdot w$ or $w'\in\langle\tau\rangle\cdot w$.
+
+\begin{lemma}\label{lem:O}
+$O$ is a Borel bipartite forest, its $\sigma$-vertices have degree $\Delta$ and its $\tau$-vertices have degree $r$. The graph $L$ is $k$-regular.
+\end{lemma}
+
+\begin{proof}
+The orbits of a finite group have a Borel selector, so the vertex set is standard Borel, and the two families of orbits form a Borel bipartition. The degrees are the orbit sizes by \cref{lem:orbits}. A cycle of $O$, including a double edge, would be a sequence of edges $w=w_0,w_1,\dots,w_{n}=w$ with $n\ge 2$ in which $w_{j}=s_j\cdot w_{j-1}$ for non-trivial powers $s_j$ taken alternately from $\langle\sigma\rangle$ and $\langle\tau\rangle$, with $n$ even. The product $s_n\cdots s_1$ is then a non-trivial reduced word fixing $w$, which is impossible on $F$. Finally $(\Delta-1)+(r-1)=k$.
+\end{proof}
+
+\Cref{fig:local} shows $O$ near one of its edges.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[sv/.style={circle,fill=black,inner sep=2.4pt},tv/.style={circle,draw=black,fill=white,inner sep=2.4pt}]
+\node[sv] (s) at (0,0) {};
+\node[tv] (t) at (4.2,0) {};
+\draw[very thick] (s) -- node[above]{$w:(x,0)$} (t);
+\node[tv] (ta) at (-2.7,1.3) {};
+\node[tv] (tb) at (-2.7,-1.3) {};
+\draw (s) -- node[above right]{$(x,1)$} (ta);
+\draw (s) -- node[below right]{$(x,2)$} (tb);
+\node[sv] (sa) at (6.9,1.3) {};
+\node[sv] (sb) at (6.9,-1.3) {};
+\draw (t) -- node[above left]{$(Sx,0)$} (sa);
+\draw (t) -- node[below left]{$(S^2x,0)$} (sb);
+\end{tikzpicture}
+\caption{The graph $O$ near an edge $w$, for $\Delta=r=3$ and $w(1)=(x,0)$. Filled vertices are orbits of $\sigma$ and open vertices are orbits of $\tau$; each edge is a point of $F$, shown with its label $(\xi,\iota)$. At a filled vertex the first coordinate is constant and the second runs through $\Z/\Delta$. At an open vertex the second coordinate is constant and the first runs through $y,Sy,S^2y$, here with $y=x$.}
+\label{fig:local}
+\end{figure}
+
+\section{No set of edges meets both kinds of vertices as required}\label{sec:games}
+
+The lower bound on the number of colours comes from the following statement about the two kinds of orbits.
+
+\begin{proposition}\label{prop:main}
+There is no Borel set $R\subseteq F$ which meets every orbit of $\sigma$ on $F$ while $F\setminus R$ meets every orbit of $\tau$ on $F$.
+\end{proposition}
+
+This is the analogue, with labels from the shift, of a theorem of Marks: on the free part of the shift action of a free product, the orbit equivalence relations of the two factors have no Borel disjoint complete sections~\cite[Theorem 3.7]{Marks}. The proof occupies the rest of this section. Suppose that $R$ is such a set.
+
+\subsection{The points outside the free part}\label{sec:nonfree}
+
+\leavevmode\phantomsection\label{nt:Z}Let $Z=X\setminus F$. We use the following lemma of Marks~\cite[Lemma 2.3]{Marks}. \leavevmode\phantomsection\label{nt:ind}Call countable Borel equivalence relations $E_0,E_1$ on a standard Borel space \emph{non-independent} on a set if it contains distinct points $p_0,\dots,p_n$, $n\ge 2$, with $p_0\,E_{i_0}\,p_1\,E_{i_1}\,\dots\,p_n\,E_{i_n}\,p_0$, where $i_j\ne i_{j+1}$ for $j<n$ and $i_n=i_0$. If they are non-independent on every class of the equivalence relation they generate, then the space has a Borel partition $A_0\sqcup A_1$ such that the complement of $A_i$ meets every $E_i$-class.
+
+We apply this to the orbit relations of $\sigma$ and $\tau$ on $Z$. \leavevmode\phantomsection\label{nt:orb}Let $\mathcal{O}$ be an orbit of $\Gamma$ in $Z$, and consider the bipartite multigraph whose vertices are the $\sigma$-orbits and $\tau$-orbits in $\mathcal{O}$ and whose edges are the points of $\mathcal{O}$. It contains a cycle. Indeed, a point of $\mathcal{O}$ is fixed by some $h\ne 1$, which after conjugation may be taken cyclically reduced; by \cref{lem:orbits} it is not a power of $\sigma$ or $\tau$, so it has even length at least $2$, and applying its factors one at a time gives a closed walk which never backtracks. \leavevmode\phantomsection\label{nt:cyc}Choose a cycle $C_1\,p_1\,C_2\,p_2\cdots C_{2m}\,p_{2m}\,C_1$ with distinct vertices $C_i$ and distinct edges $p_i$, $m\ge 1$, where $p_i\in C_i\cap C_{i+1}$ (indices modulo $2m$) and $C_1$ is a $\sigma$-orbit. Since $|C_1|=\Delta\ge 3$, there is a point $p_0\in C_1$ other than $p_1$ and $p_{2m}$. It is also different from $p_2,\dots,p_{2m-1}$, which lie in $\sigma$-orbits other than $C_1$. The points $p_0,p_1,\dots,p_{2m}$ witness non-independence.
+
+\leavevmode\phantomsection\label{nt:As}Hence $Z=A_{\sigma}\sqcup A_{\tau}$ with Borel sets such that $Z\setminus A_{\sigma}=A_{\tau}$ meets every $\sigma$-orbit in $Z$ and $Z\setminus A_{\tau}=A_{\sigma}$ meets every $\tau$-orbit in $Z$. \leavevmode\phantomsection\label{nt:Rp}The Borel set $R'=R\cup A_{\tau}$ therefore meets every $\sigma$-orbit of $X$, and $X\setminus R'$ meets every $\tau$-orbit of $X$.
+
+\subsection{The games}\label{sec:game}
+
+\leavevmode\phantomsection\label{nt:entry}Call $g\in\Gamma$ an \emph{entry} if $g=1$ or the last factor of $g$ is a power of $\sigma$. Each coset $g\langle\tau\rangle$ contains exactly one entry, its shortest element. A point $w\in X$ with a given value of $w(1)$ is the same thing as a choice, for every entry $g$, of a pair $(y,j)$ with $S^jy$ equal to the first coordinate of $w(g)$; the pair determines the values $w(g\tau^m)$ by (b), and (a) then determines the values $w(g\tau^m\sigma^l)$. We call this pair the \leavevmode\phantomsection\label{nt:block}\emph{block} at $g$. The label at an entry of length $n\ge 2$ is determined by the blocks at entries of length at most $n-2$, and there are only finitely many entries of each length. There are countably many possible blocks at each entry, and at least one, $(y,j)=(x,0)$ when the first coordinate is $x$.
+
+\leavevmode\phantomsection\label{nt:G}For $x\in\infs{\N}$ and $i\in\Z/\Delta$, the game $G_i(x)$ starts from $w(1)=(x,i)$. In round $n=0,1,2,\dots$ the blocks at all entries of length $n$ are chosen, by Alice if $n$ is even and by Bob if $n$ is odd. So Alice moves at the entry $1$ and at the entries beginning with a power of $\tau$, and Bob moves at the entries beginning with a power of $\sigma$. After all rounds a point $w\in X$ is determined, and Bob wins if $w\in R'$. This is a game on a countable set of moves with a Borel payoff set, depending in a Borel way on $x$, so it is determined by Martin's theorem~\cite{Martin}.
+
+\begin{lemma}\label{lem:bobwins}
+For every $x\in\infs{\N}$ there is $i\in\Z/\Delta$ such that Bob has a winning strategy in $G_i(x)$.
+\end{lemma}
+
+\begin{proof}
+Otherwise \leavevmode\phantomsection\label{nt:alpha}Alice has a winning strategy $\alpha_i$ in $G_i(x)$ for every $i$. We build one point $w$ with $w(1)=(x,0)$ such that for every $m\in\Z/\Delta$ the point $\sigma^{-m}\cdot w$, which has $(\sigma^{-m}\cdot w)(1)=w(\sigma^{m})=(x,m)$, is the outcome of a play of $G_m(x)$ in which Alice follows $\alpha_m$.
+
+Every entry $h$ of $w$ is uniquely $h=\sigma^mg$ where $g$ is an entry at which Alice moves: if $h$ begins with $\sigma^m\ne 1$, take this $m$ and the rest $g$ of the word, and otherwise take $m=0$ and $g=h$. The block of $w$ at $h$ is defined to be the block that $\alpha_m$ prescribes at $g$ in $G_m(x)$, when Bob's block at an entry $g'$ of that game is the block of $w$ at $\sigma^mg'$. This is a definition by recursion on $|h|$: the strategy uses Bob's blocks only at entries $g'$ with $|g'|<|g|$, and then $|\sigma^mg'|\le|g'|+1\le|g|<|h|$ if $m\ne 0$, and $|g'|<|g|=|h|$ if $m=0$. By construction $\sigma^{-m}\cdot w$ is a play of $G_m(x)$ consistent with $\alpha_m$, see \cref{fig:strategies}. So $\sigma^{-m}\cdot w\notin R'$ for every $m$, and the $\sigma$-orbit of $w$ misses $R'$, contrary to the choice of $R'$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[sv/.style={circle,fill=black,inner sep=2.4pt},tv/.style={circle,draw=black,fill=white,inner sep=2.4pt}]
+\node[sv] (s) at (0,0) {};
+\node[tv] (a) at (90:1.9) {};
+\node[tv] (b) at (210:1.9) {};
+\node[tv] (c) at (330:1.9) {};
+\draw (s) -- node[right]{$w(1)=(x,0)$} (a);
+\draw (s) -- node[above left]{$w(\sigma)=(x,1)$} (b);
+\draw (s) -- node[above right]{$w(\sigma^2)=(x,2)$} (c);
+\draw[dashed] (a) -- ++(-1.1,1.0) -- ++(2.2,0) -- (a);
+\draw[dashed] (b) -- ++(-1.6,-0.3) -- ++(0.9,-1.3) -- (b);
+\draw[dashed] (c) -- ++(1.6,-0.3) -- ++(-0.9,-1.3) -- (c);
+\node at (90:3.4) {blocks from $\alpha_0$};
+\node at (-2.6,-2.9) {blocks from $\alpha_1$};
+\node at (2.6,-2.9) {blocks from $\alpha_2$};
+\end{tikzpicture}
+\caption{The proof of \cref{lem:bobwins} for $\Delta=3$. The three points of the $\sigma$-orbit of the root are edges at one vertex, and Alice's strategy $\alpha_m$ fills the part of the tree behind the edge $\sigma^m$, including the block at $\sigma^m$ itself. Seen from the edge $\sigma^m$, the other two branches are Bob's moves in $G_m(x)$.}
+\label{fig:strategies}
+\end{figure}
+
+\leavevmode\phantomsection\label{nt:kappa}Let $\kappa(x)$ be the least $i\in\{0,\dots,\Delta-1\}$ such that Bob has a winning strategy in $G_i(x)$.
+
+\begin{lemma}\label{lem:nomono}
+There are no $y\in\infs{\N}$ and $i$ such that $\kappa(S^ay)=i$ for all $a\in\{0,\dots,r-1\}$.
+\end{lemma}
+
+\begin{proof}
+Suppose there are, and let \leavevmode\phantomsection\label{nt:rho}$\rho_a$ be a winning strategy for Bob in $G_i(S^ay)$. We build one point $w$ with $w(\tau^a)=(S^ay,i)$, that is, with block $(y,0)$ at the entry $1$, such that each $\tau^{-a}\cdot w$ is the outcome of a play of $G_i(S^ay)$ in which Bob follows $\rho_a$. Here $a$ runs through $\Z/r$ and we write $S^a$ for $S^{\langle a\rangle}$.
+
+Every entry $h\ne 1$ of $w$ is uniquely $h=\tau^ag$ where $g$ is an entry at which Bob moves: if $h$ begins with $\tau^a\ne 1$, take this $a$ and the rest $g$, and otherwise take $a=0$ and $g=h$. The block of $w$ at $h$ is the block that $\rho_a$ prescribes at $g$, when Alice's block at an entry $g'$ of $G_i(S^ay)$ is the block of $w$ at $\tau^ag'$. For $g'=1$ this means the block $(y,a)$, which is allowed since $S^ay$ is the first coordinate at the root of this game. The recursion is again on $|h|$: the strategy uses Alice's blocks at entries $g'$ with $|g'|<|g|$, and $|\tau^ag'|\le|g'|+1\le|g|<|h|$ if $a\ne 0$, and $|g'|<|g|=|h|$ if $a=0$. So $\tau^{-a}\cdot w\in R'$ for all $a$, and the $\tau$-orbit of $w$ lies in $R'$, contrary to the choice of $R'$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:main}]
+The set \leavevmode\phantomsection\label{nt:Ai}$A_i$ of those $x$ for which Alice has a winning strategy in $G_i(x)$ is obtained from a Borel set by the game quantifier. Such sets have the Ramsey property and form a $\sigma$-algebra which is closed under Borel preimages, see \cite[Lemma 2.2 and Proposition 2.3]{BCG}. By determinacy the sets $K_i=\{x:\kappa(x)=i\}$ belong to the $\sigma$-algebra generated by the $A_i$, and by \cref{lem:bobwins} they cover $\infs{\N}$. Applying the Ramsey property to $K_0,\dots,K_{\Delta-1}$ one after another gives an infinite $H\subseteq\N$ and an $i$ with $\infs{H}\subseteq K_i$. Then $S^aH\in K_i$ for all $a<r$, contrary to \cref{lem:nomono}.
+\end{proof}
+
+\begin{corollary}\label{cor:index}
+$\chiB(O)=k+1=\Delta+r-1$.
+\end{corollary}
+
+\begin{proof}
+The upper bound is $\chi_B(L)\le k+1$, by \cref{lem:O}. Suppose that \leavevmode\phantomsection\label{nt:col}$c\colon F\to\{0,\dots,k-1\}$ is a Borel edge colouring of $O$, and let $R=\{c<r-1\}$. At a $\sigma$-vertex the $\Delta$ colours are distinct and only $k-(r-1)=\Delta-1$ colours are at least $r-1$, so $R$ meets every $\sigma$-orbit. At a $\tau$-vertex the $r$ colours are distinct and only $r-1$ are below $r-1$, so $F\setminus R$ meets every $\tau$-orbit. This contradicts \cref{prop:main}.
+\end{proof}
+
+\section{Colouring the slices}\label{sec:slices}
+
+\leavevmode\phantomsection\label{nt:P}Let $P=\infs{\N}$ and for $p\in P$ let \leavevmode\phantomsection\label{nt:D}$D_p=\{x\in\infs{\N}:x(n)\le p(n)\text{ for infinitely many }n\}$. In this section we show that the part of $L$ with labels $\xi(w)\in D_p$ has a Borel colouring with $k$ colours, uniformly in $p$.
+
+\leavevmode\phantomsection\label{nt:ell}Put $\ell=r(r+2)$ and \leavevmode\phantomsection\label{nt:T}$T=r(r+1)$. \leavevmode\phantomsection\label{nt:b}Define $b_0=0$ and $b_{j+1}=p(\ell b_j+\ell)+1$. Since $p(n)\ge n$, this sequence is increasing; \leavevmode\phantomsection\label{nt:I}let $I_j=[b_j,b_{j+1})$. \leavevmode\phantomsection\label{nt:E}Let $E_p$ be the set of $x\in\infs{\N}$ such that $|x\cap I_j|\ge\ell$ for infinitely many $j$. \leavevmode\phantomsection\label{nt:M}Let $M_p$ be the set of $x$ such that $|x\cap I_j|=\ell$ for the $j$ with $\min x\in I_j$. Note that $x\in E_p$ if and only if $Sx\in E_p$.
+
+\begin{lemma}\label{lem:DinE}
+$D_p\subseteq E_p$.
+\end{lemma}
+
+\begin{proof}
+Let $x\notin E_p$, and take $J$ with $|x\cap I_j|<\ell$ for $j\ge J$. \leavevmode\phantomsection\label{nt:cnt}With $c=|x\cap[0,b_J)|$ we have $|x\cap[0,b_{j+1})|\le c+(\ell-1)(j+1)$ for $j\ge J$. Let $n$ be large with $x(n)\le p(n)$ and let $j$ be least with $n\le \ell b_j+\ell$; then $j\ge 1$ and $j\ge J$. Now $x(n)\le p(n)\le p(\ell b_j+\ell)<b_{j+1}$, so $n+1\le c+(\ell-1)(j+1)$. On the other hand, by the choice of $j$ we have $n>\ell b_{j-1}+\ell\ge\ell j$. Together these give $j<c+\ell-2$, so $n$ is bounded. Hence $x(n)\le p(n)$ holds only finitely often, and $x\notin D_p$.
+\end{proof}
+
+A set $x\in E_p$ has infinitely many $n$ with $S^nx\in M_p$: if $|x\cap I_j|\ge\ell$, take $n$ so that $x(n)$ is the $\ell$-th element of $x\cap I_j$ from the top. And two such positions are at least $\ell$ apart, because $x(n),\dots,x(n+\ell-1)$ lie in the same interval and no later element of this interval starts a block of $\ell$. \leavevmode\phantomsection\label{nt:t}For $x\in E_p$ let $t(x)$ be the least $n\ge 1$ with $S^nx\in M_p$, \leavevmode\phantomsection\label{nt:lam}let $\lambda(x)$ be the least $n\ge 1$ with $S^{t(x)+n}x\in M_p$, so $\lambda(x)\ge\ell$, \leavevmode\phantomsection\label{nt:q}let $q(x)\in\{0,\dots,r\}$ be congruent to $-\lambda(x)$ modulo $r+1$, \leavevmode\phantomsection\label{nt:f}and let $f(t)=\max(0,\lfloor (T-t)/r\rfloor)$. \leavevmode\phantomsection\label{nt:beta}Finally let $\beta_p(x)\in\{0,\dots,r\}$ be given by
+\begin{equation}\label{eq:beta}
+\beta_p(x)\equiv -t(x)+\min\bigl(q(x),f(t(x))\bigr)\pmod{r+1}.
+\end{equation}
+The map $(p,x)\mapsto\beta_p(x)$, defined on $\{(p,x):x\in E_p\}$, is Borel. \Cref{fig:markers} illustrates $t$ and $\lambda$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.46cm]
+\draw[->] (-0.4,0) -- (26.4,0) node[right]{$n$};
+\foreach \n in {0,...,25} \fill (\n,0) circle (1.2pt);
+\node[draw,fill=black,rectangle,inner sep=2.6pt] at (5,0) {};
+\node[draw,fill=black,rectangle,inner sep=2.6pt] at (17,0) {};
+\draw[dashed] (12.5,-0.6) -- (12.5,0.6);
+\draw[dashed] (24.5,-0.6) -- (24.5,0.6);
+\node[below] at (12.5,-0.6) {end of $I_j$};
+\node[below] at (24.5,-0.6) {end of $I_{j'}$};
+\node[below] at (0,-0.1) {$0$};
+\node[below] at (5,-0.2) {$t$};
+\node[below] at (17,-0.2) {$t+\lambda$};
+\draw[decorate,decoration={brace,amplitude=5pt}] (0,0.35) -- (5,0.35) node[midway,above=5pt]{$t(x)=5$};
+\draw[decorate,decoration={brace,amplitude=5pt}] (5,0.35) -- (17,0.35) node[midway,above=5pt]{$\lambda(x)=12$};
+\end{tikzpicture}
+\caption{Markers for $r=2$, so $\ell=8$. A dot at position $n$ stands for the element $x(n)$, and a square marks a position with $S^nx\in M_p$: from there on, exactly $\ell$ elements of $x$ are left in the interval containing $x(n)$. The dashed lines are the upper ends of two of the intervals.}
+\label{fig:markers}
+\end{figure}
+
+\begin{lemma}\label{lem:beta}
+If $x\in E_p$ and $1\le m\le r-1$, then $\beta_p(x)\ne\beta_p(S^mx)$.
+\end{lemma}
+
+\begin{proof}
+Let $y=S^mx$ and write $t=t(x)$, $\lambda=\lambda(x)$, $q=q(x)$. Suppose first that $t>m$. Then $t(y)=t-m$ and $\lambda(y)=\lambda$, so $q(y)=q$, and \eqref{eq:beta} gives
+\[
+\beta_p(y)-\beta_p(x)\equiv m+\min(q,f(t-m))-\min(q,f(t))\pmod{r+1}.
+\]
+Since $m<r$, the difference $f(t-m)-f(t)$ is $0$ or $1$, hence so is the difference of the two minima. The right side is between $1$ and $r$, so it is not divisible by $r+1$.
+
+Now let $t\le m$ and \leavevmode\phantomsection\label{nt:dif}put $d=m-t$, so $0\le d\le r-2$. Then $y=S^d(S^tx)$ with $S^tx\in M_p$ and $\lambda>d$, so $t(y)=\lambda-d$. As $\lambda-d\ge\ell-(r-2)=r^2+r+2>T$, we have $f(t(y))=0$ and $\beta_p(y)\equiv-\lambda+d\equiv q+d$. On the other side $T-t\ge r^2+1$, so $f(t)\ge r\ge q$ and $\beta_p(x)\equiv q-t$. Hence $\beta_p(y)-\beta_p(x)\equiv d+t=m$, and $1\le m\le r-1$.
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:U}Let $U=\{(p,w)\in P\times F:\xi(w)\in D_p\}$.
+
+\begin{proposition}\label{prop:slices}
+There is a Borel map $c\colon U\to\{0,\dots,k-1\}$ such that $c(p,w)\ne c(p,w')$ whenever $(p,w),(p,w')\in U$ and $w,w'$ are adjacent in $L$.
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:Mn}Let $N=\max(\Delta,r+1)$. Since $\Delta\ge 3$ and $r\ge 2$, we have $N\le\Delta+r-2=k$. By \cref{lem:DinE}, $\xi(w)\in E_p$ for $(p,w)\in U$, so we may let $c(p,w)$ be the residue of $\beta_p(\xi(w))+\tilde\iota(w)$ modulo $N$, \leavevmode\phantomsection\label{nt:iot}where $\tilde\iota(w)\in\{0,\dots,\Delta-1\}$ represents $\iota(w)$. If $w,w'$ are distinct points of one $\sigma$-orbit, then $\xi(w)=\xi(w')$ and $\tilde\iota(w)\ne\tilde\iota(w')$ with $|\tilde\iota(w)-\tilde\iota(w')|<\Delta\le N$. If they are distinct points of one $\tau$-orbit, then $\iota(w)=\iota(w')$ and, by \cref{lem:orbits}, one of $\xi(w),\xi(w')$ is $S^m$ applied to the other with $1\le m\le r-1$; so $\beta_p(\xi(w))$ and $\beta_p(\xi(w'))$ are different elements of $\{0,\dots,r\}$ by \cref{lem:beta}, and $N\ge r+1$. In both cases $c(p,w)\ne c(p,w')$.
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:proof}
+
+\subsection{Hardness}\label{sec:hard}
+
+\leavevmode\phantomsection\label{nt:GP}For a structure $\mathcal{G}$ on a standard Borel space $X_0$ and a Polish space $Q_0$, let $\mathcal{G}_{Q_0}$ be the disjoint union of $Q_0$ copies of $\mathcal{G}$, a structure on $Q_0\times X_0$. We use the following criterion of Frisch, Shinko and Vidny\'anszky, which refines the method of~\cite{TV}.
+
+\begin{theorem}[{\cite[Theorem 3.1]{FSV}}]\label{thm:FSV}
+Let $\mathcal{L}$ be a Borel relational language, $\mathcal{H}$ a Borel $\mathcal{L}$-structure, and $\mathcal{G}$ a Borel $\mathcal{L}$-structure on a standard Borel space $X_0$ with no Borel homomorphism to $\mathcal{H}$. Suppose there are a non-$\sigma$-compact Polish space $Q_0$ and a Borel set $U_0\subseteq Q_0\times X_0$ such that there is a Borel homomorphism from $\mathcal{G}_{Q_0}\restriction U_0$ to $\mathcal{H}$, and $\{p:(p,x)\notin U_0\}$ is $\sigma$-compact for every $x\in X_0$. Then the set of Borel sets $B\subseteq Q_0\times X_0$ for which $\mathcal{G}_{Q_0}\restriction B$ has a Borel homomorphism to $\mathcal{H}$ is $\mathbf{\Sigma}^1_2$-hard: for every $\mathbf{\Sigma}^1_2$ set $C\subseteq\N^{\N}$ there is a Borel set $\mathcal{B}\subseteq\N^{\N}\times Q_0\times X_0$ such that $z\in C$ exactly when the section $\mathcal{B}_z$ belongs to that set.
+\end{theorem}
+
+We apply \cref{thm:FSV} with $\mathcal{G}=L$ (a single binary relation on $X_0=F$), $\mathcal{H}$ the complete graph on $k$ points, $Q_0=P=\infs{\N}$ and $U_0=U$. A Borel homomorphism from $L$ to $\mathcal{H}$ is a Borel edge colouring of $O$ with $k$ colours, and there is none by \cref{cor:index}. The space $\infs{\N}$, which is homeomorphic to $\N^{\N}$, is not $\sigma$-compact. The map $c$ of \cref{prop:slices} is a Borel homomorphism from $L_P\restriction U$ to $\mathcal{H}$. Finally, for $w\in F$ with $x=\xi(w)$,
+\[
+\{p:(p,w)\notin U\}=\{p: x\notin D_p\}=\bigcup_{m}\{p\in\infs{\N}: p(n)<x(n)\text{ for all }n\ge m\},
+\]
+and each set in the union is compact. So $U$ satisfies the hypotheses, and we obtain: \leavevmode\phantomsection\label{nt:B}for every $\mathbf{\Sigma}^1_2$ set $C\subseteq\N^{\N}$ there is a Borel set $\mathcal{B}\subseteq\N^{\N}\times P\times F$ such that $z\in C$ if and only if the graph $H_z$, \leavevmode\phantomsection\label{nt:H}with edge set $\mathcal{B}_z$ inside the disjoint union of $P$ copies of $O$, has a Borel edge colouring with $k$ colours. Each $H_z$ is a subgraph of $P\times O$, hence a Borel bipartite forest of maximum degree at most $\Delta$, whose vertex set we take to be all of \leavevmode\phantomsection\label{nt:Wz}$W_0=P\times V(O)$, where $V(O)$ is the vertex set of $O$.
+
+\subsection{Making the graphs regular}\label{sec:pad}
+
+\leavevmode\phantomsection\label{nt:Hplus}For a Borel graph $H$ of maximum degree at most $\Delta$, let $H^+$ be obtained by attaching to every vertex $v$ of degree $d$ a number $\Delta-d$ of \emph{pendant trees}: copies of the rooted tree in which every vertex has $\Delta-1$ children, each joined to $v$ by an edge at its root (\cref{fig:pendant}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[cv/.style={circle,fill=black,inner sep=2.4pt},pv/.style={circle,draw=black,fill=white,inner sep=1.6pt}]
+\node[cv,label=above:$v$] (v) at (0,0) {};
+\node[cv] (u) at (3.2,0) {};
+\draw[very thick] (v) -- (u);
+\foreach \i/\y in {1/1.3,2/-1.3}{
+  \node[pv] (r\i) at (-1.7,\y) {};
+  \draw[dashed] (v) -- (r\i);
+  \foreach \j/\dy in {a/0.55,b/-0.55}{
+    \node[pv] (c\i\j) at (-3.2,\y+\dy) {};
+    \draw[dashed] (r\i) -- (c\i\j);
+    \draw[dashed] (c\i\j) -- ++(-1.1,0.25);
+    \draw[dashed] (c\i\j) -- ++(-1.1,-0.25);
+  }
+}
+\end{tikzpicture}
+\caption{The padding of a vertex $v$ with a single edge of $H$, for $\Delta=3$. Two pendant trees are attached, each drawn to depth two.}
+\label{fig:pendant}
+\end{figure}
+
+\begin{lemma}\label{lem:padding}
+The graph $H^+$ is a Borel graph which is $\Delta$-regular. It is a forest if $H$ is a forest, and Borel bipartite if $H$ is. For $n\ge\Delta$, $H^+$ has a Borel edge colouring with $n$ colours if and only if $H$ has one.
+\end{lemma}
+
+\begin{proof}
+The degree of a vertex of $H$ is a Borel function, so the vertex set of $H^+$, which consists of the vertices of $H$ and the triples of a vertex $v$, \leavevmode\phantomsection\label{nt:l}an index $l\le\Delta-\deg v$ and a vertex of the tree, is standard Borel, and the edges are Borel. The degrees and acyclicity are clear, and a Borel $2$-colouring of $H$ extends along the trees by alternating. For the colouring statement only one direction needs proof. Given a Borel colouring of $H$ with $n\ge\Delta$ colours, a vertex $v$ of degree $d$ misses at least $n-d\ge\Delta-d$ colours, and we give the edges to its pendant trees the least of these, in order of $l$. Proceeding by depth, each vertex of a tree has one edge already coloured and $\Delta-1$ further edges, which receive the least $\Delta-1$ colours different from it. This colouring is Borel.
+\end{proof}
+
+\subsection{Conclusion}\label{sec:concl}
+
+\begin{proof}[Proof of \cref{thm:main}]
+\leavevmode\phantomsection\label{nt:Q}We first fix a $\Delta$-regular acyclic Borel bipartite graph $Q$ with $\chiB(Q)=k$ exactly. If $r=2$, so $k=\Delta$, let $Q$ be the $\Delta$-regular tree. If $r\ge 3$, let $O'$ be the graph $O$ constructed with $r-1$ in place of $r$, and let $Q=O'^+$. By \cref{cor:index}, $\chiB(O')=\Delta+r-2=k$. Since $O'$ is a subgraph of $Q$, we have $\chiB(Q)\ge k$, and \cref{lem:padding} with $n=k$ gives $\chiB(Q)\le k$.
+
+Let $H_z$ be the graphs of \cref{sec:hard} and \leavevmode\phantomsection\label{nt:J}let $J_z$ be the disjoint union of $H_z^+$ and $Q$. The dependence on $z$ is Borel, since the degrees in $H_z$ depend in a Borel way on $(z,v)$, so there are $W$, $V$ and $E$ as in the statement. Each $J_z$ is a $\Delta$-regular acyclic Borel bipartite graph.
+
+If $z\in C$, then $H_z$ has a Borel edge colouring with $k$ colours, so by \cref{lem:padding} so does $H_z^+$, and hence $J_z$. Since $\chiB(J_z)\ge\chiB(Q)=k$, we get $\chiB(J_z)=k$. If $z\notin C$, then $H_z$, and therefore $J_z$, has no Borel edge colouring with $k$ colours. On the other hand $H_z$ is contained in $P\times O$, which has a Borel edge colouring with $k+1$ colours by \cref{cor:index}. So \cref{lem:padding} colours $H_z^+$ with $k+1$ colours, and $\chiB(J_z)=k+1$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+The proof of \cref{thm:main} uses games for the lower bound and domination for the upper bound, and neither gives control of the properties in the following questions.
+
+\begin{question}[Hyperfinite forests]\label{q:hyp}
+Is it $\mathbf{\Sigma}^1_2$-complete to distinguish between $\chiB=k$ and $\chiB=k+1$ on hyperfinite $\Delta$-regular acyclic Borel graphs, for $\Delta\le k\le 2\Delta-2$? Conley, Jackson, Marks, Seward and Tucker-Drob showed that every value from $\Delta$ to $2\Delta-1$ occurs on such graphs~\cite[Theorem 1.4]{CJMST}. The analogous question for vertex colourings is \cite[Problem 9.11]{GV}, and it is not known whether the set of codes of hyperfinite Borel graphs is itself $\mathbf{\Sigma}^1_2$-complete, see~\cite{GH}. The colourings of \cref{prop:slices} pass to invariant subsets, so it would be enough to find a hyperfinite invariant Borel subset of $F$ on which \cref{prop:main} still holds. The refinement of Marks' lemma in~\cite[Lemma 1.3]{CJMST} produces such sets for labels which also carry a witness of hyperfiniteness, and we do not know whether it can be combined with labels from the shift.
+\end{question}
+
+\begin{question}[Perfect matchings]\label{q:pm}
+There are $\Delta$-regular acyclic Borel bipartite graphs with no Borel perfect matching~\cite{Marks}, also hyperfinite ones~\cite{CJMST}. The graph $O$ with $r=\Delta$ is another one, by \cref{prop:main} applied to a matching. Is the set of codes of $\Delta$-regular acyclic Borel graphs with a Borel perfect matching $\mathbf{\Sigma}^1_2$-complete? The step which is missing is the analogue of \cref{prop:slices}: we colour the edges over $D_p$ but do not obtain matchings there, since a colour class need not cover every vertex.
+\end{question}
+
+\begin{question}[Measurable colourings]\label{q:meas}
+Let $\mu$ be a Borel probability measure on a standard Borel space. By Greb\'ik's measurable form of Vizing's theorem~\cite{Gr}, every $\Delta$-regular acyclic Borel graph on this space has a $\mu$-measurable edge colouring with $\Delta+1$ colours. What is the descriptive complexity of the set of codes of those which have a $\mu$-measurable edge colouring with $\Delta$ colours? For vertex colourings of locally countable graphs this is \cite[Problem 9.12]{GV}. The lower bound in \cref{prop:main} comes from determinacy and says nothing about colourings off a null set. For instance, a $3$-regular Borel bipartite graph always has such a colouring with $4$ colours, see also~\cite[Theorem 1.8]{Marks}, although its Borel chromatic index can be $5$.
+\end{question}
+
+\begin{question}[Compact subshifts]\label{q:compact}
+Let $Z_0$ be the free part of the shift action of $\Z/\Delta*\Z/\Delta$ on $2^{\Z/\Delta*\Z/\Delta}$. What is the projective complexity of the set of compact invariant subsets $K$ of $Z_0$ for which the graph with vertex set the two families of orbits in $K$ and edge set $K$ has a Borel edge colouring with $k$ colours, where $\Delta\le k\le 2\Delta-2$? The corresponding question for vertex colourings is raised in \cite[Problem 9.14]{GV}. Our graphs live on spaces which are not compact, and both the labels in $\infs{\N}$ and the sets $D_p$ use this.
+\end{question}
+
+\begin{question}[Other labelling problems]\label{q:lcl}
+For which locally checkable labelling problems on $\Delta$-regular acyclic Borel graphs is the set of codes of graphs with a Borel solution $\mathbf{\Sigma}^1_2$-complete, and for which is it $\mathbf{\Pi}^1_1$? Our upper bound, \cref{prop:slices}, is particular to edge colouring: it uses that the labels in an orbit of $\tau$ differ by powers of the shift, so that the colouring of \cref{lem:beta} separates them. Thornton~\cite{Thornton} has a dichotomy of this kind for a large class of constraint satisfaction problems on Borel structures, without the restriction to forests.
+\end{question}
+
+\section*{Code and data availability}
+The proofs need no computer code or data. The source files and the compiled paper are at \url{https://github.com/yspennstate/complexity-borel-chromatic-index-regular-forests}. This work used Math Brain (\url{https://github.com/yspennstate/math-brain-public}). The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), in a research project that uses Math Brain~\cite{MathBrainRepo} and the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The author thanks Jan Greb\'ik and Zolt\'an Vidny\'anszky, whose survey raises the question answered here.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author set the project and its goals and directed the work of the agents; Problem 9.10 of~\cite{GV} was on the project's list of open problems. The determinacy method is due to Marks~\cite{Marks}, its use with labels from the shift graph to Brandt, Chang, Greb\'ik, Grunau, Rozho\v{n} and Vidny\'anszky~\cite{BCG}, and the hardness criterion to Todorcevic and Vidny\'anszky~\cite{TV} and Frisch, Shinko and Vidny\'anszky~\cite{FSV}. Over a hundred AI agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. For this paper, in December 2026, an OpenAI Codex agent proved the case $\Delta=k=3$; a Claude (Anthropic) agent checked that proof and extended it to $k=\Delta$ for every $\Delta\ge 3$; and another Claude agent checked it, proved the theorem in the full range $\Delta\le k\le 2\Delta-2$, searched the literature, and wrote the manuscript and its figures. A short program tested the colouring of Lemma~\ref{lem:beta} on marker patterns for $2\le r\le 9$; the proof does not use this test. No proof assistant was used. The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem[BCG]{BCG} S.~Brandt, Y.-J.~Chang, J.~Greb\'ik, C.~Grunau, V.~Rozho\v{n} and Z.~Vidny\'anszky, \emph{On homomorphism graphs}, Forum Math. Pi 12 (2024), e10. arXiv:2111.03683.
+\bibitem[BD]{BD} A.~Bernshteyn and A.~Dhawan, \emph{Borel Vizing's theorem for graphs of subexponential growth}, arXiv:2307.00095.
+\bibitem[BK]{BK} A.~Bernshteyn and T.~K\'atay, \emph{A note on the Todorcevic--Vidny\'anszky complexity machinery}, arXiv:2612.21221.
+\bibitem[BW]{BW} M.~Bowen and F.~Weilacher, \emph{Definable K\H{o}nig theorems}, arXiv:2112.10222.
+\bibitem[CMSV]{CMSV} R.~Carroy, B.~D.~Miller, D.~Schrittesser and Z.~Vidny\'anszky, \emph{Minimal definable graphs of definable chromatic number at least three}, Forum Math. Sigma 9 (2021), e7.
+\bibitem[CLP]{CLP} E.~Cs\'oka, G.~Lippner and O.~Pikhurko, \emph{K\H{o}nig's line coloring and Vizing's theorems for graphings}, Forum Math. Sigma 4 (2016), e27. arXiv:1408.1973.
+\bibitem[CJMST]{CJMST} C.~T.~Conley, S.~Jackson, A.~S.~Marks, B.~Seward and R.~D.~Tucker-Drob, \emph{Hyperfiniteness and Borel combinatorics}, J. Eur. Math. Soc. 22 (2020), 877--892. arXiv:1611.02204.
+\bibitem[FSV]{FSV} J.~Frisch, F.~Shinko and Z.~Vidny\'anszky, \emph{Hyper-hyperfiniteness and complexity}, arXiv:2409.16445.
+\bibitem[Gr]{Gr} J.~Greb\'ik, \emph{Measurable Vizing's theorem}, arXiv:2303.16440.
+\bibitem[GP]{GP} J.~Greb\'ik and O.~Pikhurko, \emph{Measurable versions of Vizing's theorem}, Adv. Math. 374 (2020), 107378. arXiv:1905.01716.
+\bibitem[GH]{GH} J.~Greb\'ik and C.~Higgins, \emph{Complexity of finite Borel asymptotic dimension}, Forum Math. Sigma 14 (2026), e31. arXiv:2411.08797.
+\bibitem[GV]{GV} J.~Greb\'ik and Z.~Vidny\'anszky, \emph{From descriptive to distributed}, arXiv:2502.15347.
+\bibitem[KST]{KST} A.~S.~Kechris, S.~Solecki and S.~Todorcevic, \emph{Borel chromatic numbers}, Adv. Math. 141 (1999), 1--44.
+\bibitem[Ma]{Marks} A.~S.~Marks, \emph{A determinacy approach to Borel combinatorics}, J. Amer. Math. Soc. 29 (2016), 579--600. arXiv:1304.3830.
+\bibitem[Mt]{Martin} D.~A.~Martin, \emph{Borel determinacy}, Ann. of Math. 102 (1975), 363--371.
+\bibitem[Mu]{Mu} S.~Murray, \emph{Borel edge coloring 2 ended Schreier graphs}, arXiv:2612.10338.
+\bibitem[Th]{Thornton} R.~Thornton, \emph{An algebraic approach to Borel CSPs}, arXiv:2203.16712.
+\bibitem[TV]{TV} S.~Todorcevic and Z.~Vidny\'anszky, \emph{A complexity problem for Borel graphs}, Invent. Math. 226 (2021), 225--249. arXiv:1710.05079.
+\bibitem[We1]{We1} F.~Weilacher, \emph{Borel Vizing's theorem for 2-ended groups}, arXiv:2101.12740.
+\bibitem[We2]{We2} F.~Weilacher, \emph{Borel edge colorings for finite dimensional groups}, arXiv:2104.14646.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.165\textwidth} >{\raggedright\arraybackslash}p{0.33\textwidth} >{\raggedright\arraybackslash}p{0.235\textwidth} >{\raggedright\arraybackslash}p{0.215\textwidth} @{}}
+\toprule \textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\ \midrule \endfirsthead
+\toprule \textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\ \midrule \endhead
+\midrule \multicolumn{4}{r}{\emph{Continued on next page}} \\ \endfoot
+\bottomrule \endlastfoot
+$\N$, $\Z$, $\N^{\N}$ & the natural numbers with zero, the integers, the Baire space & \mbox{\cref{sec:conv}} & Sec.~\ref*{sec:conv}, \mbox{\hyperref[nt:N]{p.~\pageref*{nt:N}}} \\
+$\infs{\N}$, $\infs{H}$, $x$, $y$, $x(n)$ & infinite subsets of $\N$ or of $H$, points of $\infs{\N}$ and their increasing enumerations & \mbox{\cref{sec:conv}}, \mbox{\cref{sec:slices}} & Sec.~\ref*{sec:conv}, \mbox{\hyperref[nt:inf]{p.~\pageref*{nt:inf}}} \\
+$S$, $S^m$ & the shift, removing the least element, and its powers & \mbox{\cref{sec:conv}}, \mbox{\cref{sec:game}} & Sec.~\ref*{sec:conv}, \mbox{\hyperref[nt:S]{p.~\pageref*{nt:S}}} \\
+$\langle m\rangle$ & residue of $m$ modulo $r$ in $\{0,\dots,r-1\}$ & \mbox{\cref{sec:conv}} & Sec.~\ref*{sec:conv}, \mbox{\hyperref[nt:res]{p.~\pageref*{nt:res}}} \\
+$G$, $\chi_B$, $\chiB$ & a Borel graph, its Borel chromatic number and its Borel chromatic index & \mbox{\cref{sec:conv}} & Sec.~\ref*{sec:conv}, \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}} \\
+Borel bipartite, forest & a graph with a Borel $2$-colouring of its vertices; an acyclic graph & \mbox{\cref{sec:conv}} & Sec.~\ref*{sec:conv}, \mbox{\hyperref[nt:bip]{p.~\pageref*{nt:bip}}} \\
+$d$ & the degree of a graph or of a vertex & \mbox{\cref{sec:conv}}, \mbox{\cref{sec:pad}} & Sec.~\ref*{sec:conv}, \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}}; Sec.~\ref*{sec:pad}, \mbox{\hyperref[nt:Hplus]{p.~\pageref*{nt:Hplus}}} \\
+$\Delta$, $k$, $r$ & the degree, the number of colours, and $r=k-\Delta+2$ & \mbox{\cref{sec:conv}} & Sec.~\ref*{sec:conv}, \mbox{\hyperref[nt:pars]{p.~\pageref*{nt:pars}}} \\
+$i$, $a$, $j$, $m$, $n$ & integers and residues used as indices & \mbox{\cref{sec:conv}}, \mbox{\cref{sec:slices}} & Sec.~\ref*{sec:conv}, \mbox{\hyperref[nt:idx]{p.~\pageref*{nt:idx}}} \\
+$\mathbf{\Sigma}^1_2$, $\mathbf{\Pi}^1_2$, $\mathbf{\Pi}^1_1$ & projective classes of sets & \mbox{\cref{sec:conv}} & Sec.~\ref*{sec:conv}, \mbox{\hyperref[nt:proj]{p.~\pageref*{nt:proj}}} \\
+$C$, $z$ & a $\mathbf{\Sigma}^1_2$ set and a point of $\N^{\N}$ & \mbox{\cref{sec:intro}} & Thm.~\ref*{thm:main}, \mbox{\hyperref[thm:main]{p.~\pageref*{thm:main}}} \\
+$c(z)$ & a code of the graph $J_z$, given by a Borel map of $z$ & \mbox{\cref{sec:intro}} & Cor.~\ref*{cor:complete}, \mbox{\hyperref[nt:cz]{p.~\pageref*{nt:cz}}} \\
+$Q$ (in the proof of \cref{cor:complete}) & a $\mathbf{\Pi}^1_2$ set of codes separating the two values of $\chiB$ & \mbox{\cref{sec:intro}} & Cor.~\ref*{cor:complete}, \mbox{\hyperref[nt:Qset]{p.~\pageref*{nt:Qset}}} \\
+$H_0,H_1,\dots$, $H_i$ & a countable family of Borel graphs & \mbox{\cref{sec:intro}} & Sec.~\ref*{sec:intro}, \mbox{\hyperref[nt:Hi]{p.~\pageref*{nt:Hi}}} \\
+$J_z$, $V_z$, $E_z$ & the graph attached to $z$ and its vertex and edge sets & \mbox{\cref{sec:intro}}, \mbox{\cref{sec:concl}} & Thm.~\ref*{thm:main}, \mbox{\hyperref[thm:main]{p.~\pageref*{thm:main}}}; Sec.~\ref*{sec:concl}, \mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}} \\
+$W$, $V$, $E$ & the space and the Borel sets whose sections are $V_z$, $E_z$ & \mbox{\cref{sec:intro}} & Thm.~\ref*{thm:main}, \mbox{\hyperref[thm:main]{p.~\pageref*{thm:main}}} \\
+$\Gamma$, $\sigma$, $\tau$ & the group $\Z/\Delta*\Z/r$ and its two generators & \mbox{\cref{sec:forest}} & Sec.~\ref*{sec:forest}, \mbox{\hyperref[nt:Gamma]{p.~\pageref*{nt:Gamma}}} \\
+$|g|$ & number of factors of $g\in\Gamma$ & \mbox{\cref{sec:forest}} & Sec.~\ref*{sec:forest}, \mbox{\hyperref[nt:len]{p.~\pageref*{nt:len}}} \\
+$Y$ & the set of labels $\infs{\N}\times\Z/\Delta$ & \mbox{\cref{sec:forest}} & Sec.~\ref*{sec:forest}, \mbox{\hyperref[nt:Y]{p.~\pageref*{nt:Y}}} \\
+$X$, $Y^{\Gamma}$, $w$, $w'$ & the space of admissible labellings of $\Gamma$ inside all labellings, and its points & \mbox{\cref{sec:forest}} & Sec.~\ref*{sec:forest}, \mbox{\hyperref[nt:X]{p.~\pageref*{nt:X}}}; \mbox{\hyperref[nt:L]{p.~\pageref*{nt:L}}} \\
+$g$, $h$, $h^{-1}$ & elements of $\Gamma$, which acts on labellings & \mbox{\cref{sec:forest}} & Sec.~\ref*{sec:forest}, \mbox{\hyperref[nt:act]{p.~\pageref*{nt:act}}} \\
+$F$, $Z$, $\mathcal{O}$ & the free part of $X$, its complement, and an orbit in the complement & \mbox{\cref{sec:forest}}, \mbox{\cref{sec:nonfree}} & Sec.~\ref*{sec:forest}, \mbox{\hyperref[nt:F]{p.~\pageref*{nt:F}}}; Sec.~\ref*{sec:nonfree}, \mbox{\hyperref[nt:Z]{p.~\pageref*{nt:Z}}}; \mbox{\hyperref[nt:orb]{p.~\pageref*{nt:orb}}} \\
+$\xi(w)$, $\iota(w)$ & the two coordinates of $w(1)$ & \mbox{\cref{sec:forest}} & Sec.~\ref*{sec:forest}, \mbox{\hyperref[nt:xi]{p.~\pageref*{nt:xi}}} \\
+$O$, $L$ & the biregular forest on $F$ and its line graph & \mbox{\cref{sec:forest}} & Sec.~\ref*{sec:forest}, \mbox{\hyperref[nt:O]{p.~\pageref*{nt:O}}}; \mbox{\hyperref[nt:L]{p.~\pageref*{nt:L}}} \\
+$R$, $R'$ & a set of edges and its extension to $X$ & \mbox{\cref{sec:games}}, \mbox{\cref{sec:nonfree}} & Sec.~\ref*{sec:nonfree}, \mbox{\hyperref[nt:Rp]{p.~\pageref*{nt:Rp}}} \\
+non-independent, $E_0$, $E_1$, $p_0$, $p_n$, $i_j$ & two equivalence relations and the points and indices witnessing non-independence & \mbox{\cref{sec:nonfree}} & Sec.~\ref*{sec:nonfree}, \mbox{\hyperref[nt:ind]{p.~\pageref*{nt:ind}}} \\
+$C_i$, $p_i$ & the vertices and edges of a cycle of orbits & \mbox{\cref{sec:nonfree}} & Sec.~\ref*{sec:nonfree}, \mbox{\hyperref[nt:cyc]{p.~\pageref*{nt:cyc}}} \\
+$A_{\sigma}$, $A_{\tau}$ & the Borel partition of $Z$ & \mbox{\cref{sec:nonfree}} & Sec.~\ref*{sec:nonfree}, \mbox{\hyperref[nt:As]{p.~\pageref*{nt:As}}} \\
+entry & the element $1$, or an element of $\Gamma$ whose last factor is a power of $\sigma$ & \mbox{\cref{sec:game}} & Sec.~\ref*{sec:game}, \mbox{\hyperref[nt:entry]{p.~\pageref*{nt:entry}}} \\
+block & the pair $(y,j)$ chosen at an entry & \mbox{\cref{sec:game}} & Sec.~\ref*{sec:game}, \mbox{\hyperref[nt:block]{p.~\pageref*{nt:block}}} \\
+$G_i(x)$ & the game with root label $(x,i)$& \mbox{\cref{sec:game}} & Sec.~\ref*{sec:game}, \mbox{\hyperref[nt:G]{p.~\pageref*{nt:G}}} \\
+$\alpha_i$, $\rho_a$ & winning strategies of Alice and of Bob & \mbox{\cref{sec:game}} & Lem.~\ref*{lem:bobwins}, \mbox{\hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}}; Lem.~\ref*{lem:nomono}, \mbox{\hyperref[nt:rho]{p.~\pageref*{nt:rho}}} \\
+$\kappa(x)$, $K_i$, $A_i$ & the least $i$ for which Bob wins $G_i(x)$, the sets where it equals $i$, and the sets where Alice wins & \mbox{\cref{sec:game}} & Sec.~\ref*{sec:game}, \mbox{\hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}}; \mbox{\hyperref[nt:Ai]{p.~\pageref*{nt:Ai}}} \\
+$p$, $P$, $D_p$ & a point of $P=\infs{\N}$ and the set of $x$ it does not dominate & \mbox{\cref{sec:slices}} & Sec.~\ref*{sec:slices}, \mbox{\hyperref[nt:P]{p.~\pageref*{nt:P}}}; \mbox{\hyperref[nt:D]{p.~\pageref*{nt:D}}} \\
+$\ell$, $T$ & the block length $r(r+2)$ and the threshold $r(r+1)$ & \mbox{\cref{sec:slices}} & Sec.~\ref*{sec:slices}, \mbox{\hyperref[nt:ell]{p.~\pageref*{nt:ell}}}; \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}} \\
+$c$ (in the proof of \cref{lem:DinE}) & the number of elements of $x$ below $b_J$ & \mbox{\cref{sec:slices}} & Lem.~\ref*{lem:DinE}, \mbox{\hyperref[nt:cnt]{p.~\pageref*{nt:cnt}}} \\
+$b_j$, $I_j$ & endpoints and intervals built from $p$& \mbox{\cref{sec:slices}} & Sec.~\ref*{sec:slices}, \mbox{\hyperref[nt:b]{p.~\pageref*{nt:b}}}; \mbox{\hyperref[nt:I]{p.~\pageref*{nt:I}}} \\
+$E_p$, $M_p$ & sets with infinitely many full intervals, and markers & \mbox{\cref{sec:slices}} & Sec.~\ref*{sec:slices}, \mbox{\hyperref[nt:E]{p.~\pageref*{nt:E}}}; \mbox{\hyperref[nt:M]{p.~\pageref*{nt:M}}} \\
+$t(x)$, $\lambda(x)$ & steps to the next marker and length of the following block & \mbox{\cref{sec:slices}} & Sec.~\ref*{sec:slices}, \mbox{\hyperref[nt:t]{p.~\pageref*{nt:t}}}; \mbox{\hyperref[nt:lam]{p.~\pageref*{nt:lam}}} \\
+$q(x)$, $f(t)$, $\beta_p(x)$ & a residue, a correction term and the colouring of $E_p$ & \mbox{\cref{sec:slices}} & Sec.~\ref*{sec:slices}, \mbox{\hyperref[nt:q]{p.~\pageref*{nt:q}}}; \mbox{\hyperref[nt:f]{p.~\pageref*{nt:f}}}; \mbox{\hyperref[nt:beta]{p.~\pageref*{nt:beta}}} \\
+$d$ (in the proof of \cref{lem:beta}) & the difference $m-t(x)$ & \mbox{\cref{sec:slices}} & Lem.~\ref*{lem:beta}, \mbox{\hyperref[nt:dif]{p.~\pageref*{nt:dif}}} \\
+$U$, $c$ & the part of $P\times F$ with $\xi(w)\in D_p$ and its colouring & \mbox{\cref{sec:slices}} & Sec.~\ref*{sec:slices}, \mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}}; \mbox{\hyperref[prop:slices]{p.~\pageref*{prop:slices}}} \\
+$c$ (in the proof of \cref{cor:index}) & a Borel edge colouring of $O$ with $k$ colours, assumed to exist & \mbox{\cref{sec:games}} & Cor.~\ref*{cor:index}, \mbox{\hyperref[nt:col]{p.~\pageref*{nt:col}}} \\
+$N$, $\tilde\iota(w)$ & the modulus $\max(\Delta,r+1)$ and a representative of $\iota(w)$ & \mbox{\cref{sec:slices}} & Prop.~\ref*{prop:slices}, \mbox{\hyperref[nt:Mn]{p.~\pageref*{nt:Mn}}}; \mbox{\hyperref[nt:iot]{p.~\pageref*{nt:iot}}} \\
+$\mathcal{G}$, $\mathcal{G}_{Q_0}$, $\mathcal{H}$, $\mathcal{L}$, $X_0$, $Q_0$, $U_0$, $B$ & structures, their language and spaces, and the sets appearing in the hardness criterion & \mbox{\cref{sec:hard}} & Sec.~\ref*{sec:hard}, \mbox{\hyperref[nt:GP]{p.~\pageref*{nt:GP}}}; \mbox{\hyperref[thm:FSV]{p.~\pageref*{thm:FSV}}} \\
+$\mathcal{B}$, $\mathcal{B}_z$, $H_z$, $W_0$ & the Borel set given by the criterion, its sections, the graphs they cut out and their vertex set & \mbox{\cref{sec:hard}} & Sec.~\ref*{sec:hard}, \mbox{\hyperref[nt:B]{p.~\pageref*{nt:B}}}; \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}}; \mbox{\hyperref[nt:Wz]{p.~\pageref*{nt:Wz}}} \\
+$V(O)$ & the vertex set of $O$ & \mbox{\cref{sec:hard}} & Sec.~\ref*{sec:hard}, \mbox{\hyperref[nt:Wz]{p.~\pageref*{nt:Wz}}} \\
+$H^+$, $v$, pendant tree & the graph $H$ with pendant trees attached, a vertex of $H$, and the rooted tree in which every vertex has $\Delta-1$ children & \mbox{\cref{sec:pad}} & Sec.~\ref*{sec:pad}, \mbox{\hyperref[nt:Hplus]{p.~\pageref*{nt:Hplus}}} \\
+$l$ & the number of a pendant tree at a vertex & \mbox{\cref{sec:pad}} & Lem.~\ref*{lem:padding}, \mbox{\hyperref[nt:l]{p.~\pageref*{nt:l}}} \\
+$Q$ (in \cref{sec:concl}), $O'$ & a fixed regular forest of index $k$, and the smaller biregular forest used to build it & \mbox{\cref{sec:concl}} & Sec.~\ref*{sec:concl}, \mbox{\hyperref[nt:Q]{p.~\pageref*{nt:Q}}} \\
+$\mu$ & a Borel probability measure &\mbox{\cref{sec:open}} & Question~\ref*{q:meas}, \mbox{\hyperref[q:meas]{p.~\pageref*{q:meas}}} \\
+$Z_0$, $K$ & a free part and a compact set & \mbox{\cref{sec:open}} & Question~\ref*{q:compact}, \mbox{\hyperref[q:compact]{p.~\pageref*{q:compact}}} \\
+\end{longtable}
+
+\end{document}
